@@ -1,0 +1,6 @@
+[submodule "uniswap-v4"]
+	path = uniswap-v4
+	url = https://github.com/EmpowerTours/v4-template
+[submodule "yearn-strategy"]
+	path = yearn-strategy
+	url = https://github.com/EmpowerTours/tokenized-strategy-foundry-mix
