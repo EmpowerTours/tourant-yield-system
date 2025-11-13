@@ -1,0 +1,30 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["uniswap-v4/lib", "yearn-strategy/lib"]
+solc_version = "0.8.26"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 10000
+via_ir = true
+
+# Monad testnet RPC
+[rpc_endpoints]
+monad_testnet = "https://testnet-rpc.monad.xyz"
+
+# Monad testnet config
+[etherscan]
+monad_testnet = { key = "${MONAD_EXPLORER_API_KEY}", url = "https://testnet-explorer.monad.xyz/api" }
+
+# Remappings
+remappings = [
+    "@openzeppelin/=uniswap-v4/lib/uniswap-hooks/lib/openzeppelin-contracts/",
+    "@uniswap/v4-core/=uniswap-v4/lib/uniswap-hooks/lib/v4-core/",
+    "@uniswap/v4-periphery/=uniswap-v4/lib/uniswap-hooks/lib/v4-periphery/",
+    "forge-std/=uniswap-v4/lib/forge-std/src/",
+    "hookmate/=uniswap-v4/lib/hookmate/src/"
+]
+
+[profile.test]
+verbosity = 3
+fuzz_runs = 256
